@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useId, useState } from "react";
 import Breadcrumbs from "../components/breadcrumbs";
 import FaqAccordion from "../components/faq-accordion";
-import HeroBackdrop from "../components/hero-backdrop";
 import { ChevronDown } from "../components/icons";
 import SiteFooter from "../components/site-footer";
 import SiteHeader from "../components/site-header";
@@ -68,10 +67,6 @@ export default function ContactView({ siteUrl }: { siteUrl: string }) {
     <div className="bg-mesh flex min-h-screen flex-col text-slate-900">
       <SiteHeader activePage="contact" />
       <div className="relative isolate flex flex-1 flex-col">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[46rem]" aria-hidden="true">
-          <HeroBackdrop image="/images/contact.jpg" imageAlt="Hands typing on a laptop at a wooden desk" />
-        </div>
-
         <main className="page-main section-block relative z-10">
           <div className="mb-6 w-full text-left">
             <Breadcrumbs siteUrl={siteUrl} items={[{ name: "Contact Us", href: "/contact-us" }]} />

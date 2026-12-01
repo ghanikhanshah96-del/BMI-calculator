@@ -13,7 +13,7 @@ export default function PageHero({
   title,
   description,
   children,
-  showBackdrop = true,
+  showBackdrop = false,
 }: {
   image: string;
   imageAlt: string;

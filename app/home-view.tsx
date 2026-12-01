@@ -56,18 +56,6 @@ export default function HomeView({ siteUrl, headlineClass }: { siteUrl: string; 
       <main className="flex-1">
         {/* Hero */}
         <section aria-labelledby="home-title" className="relative isolate overflow-hidden">
-          <div className="hero-photo-left absolute inset-y-0 right-0 -z-20 hidden w-[62%] lg:block">
-            <Image
-              src="/images/hero-bg.jpg"
-              alt="Salad bowl with egg, avocado, tomatoes, and greens on a wooden table"
-              fill
-              unoptimized
-              sizes="62vw"
-              className="object-cover opacity-40"
-            />
-          </div>
-          <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#f6fbf8] via-[#f6fbf8]/90 to-[#f6fbf8]/40" />
-          <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-[#f6fbf8] to-transparent" />
           <div className="ambient-orb absolute -left-40 -top-10 -z-10 h-128 w-lg rounded-full bg-[radial-gradient(circle,rgba(110,231,183,0.35),transparent_65%)]" />
 
           <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 pt-8 pb-10 sm:px-6 sm:pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-8 lg:pt-14 lg:pb-14">
