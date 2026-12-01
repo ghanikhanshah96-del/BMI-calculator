@@ -68,7 +68,7 @@ export default function SiteFooter() {
               const panelId = `footer-group-${group.id}`;
               return (
                 <nav key={group.id} aria-label={`Footer ${group.title}`} className="md:block">
-                  <h2 className="footer-heading">
+                  <p className="footer-heading">
                     <span className="hidden md:block">{group.title}</span>
                     <button
                       type="button"
@@ -83,7 +83,7 @@ export default function SiteFooter() {
                         className={`footer-chevron ${open ? "rotate-180" : ""}`}
                       />
                     </button>
-                  </h2>
+                  </p>
                   <div className={open ? "footer-panel footer-panel-open" : "footer-panel"}>
                     <ul id={panelId} className="footer-list">
                       {group.links.map((link) => (

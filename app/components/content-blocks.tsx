@@ -1,4 +1,5 @@
 import "./content-blocks.css";
+import Image from "next/image";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import type { ContentBlock, ContentTable } from "../lib/content/blocks";
@@ -254,6 +255,24 @@ function WideBlock({ block, actionHref }: { block: Exclude<ContentBlock, FlowBlo
           </span>
           <ArrowRight className="arrow-nudge flex-none" />
         </a>
+      );
+    case "figure":
+      return (
+        <figure className="article-figure">
+          <Image
+            src={block.figure.src}
+            alt={block.figure.alt}
+            width={block.figure.width}
+            height={block.figure.height}
+            sizes="(max-width: 768px) 100vw, 800px"
+            className="h-auto w-full bg-white"
+          />
+          {block.figure.caption ? (
+            <figcaption className="article-caption">
+              <Inline text={block.figure.caption} />
+            </figcaption>
+          ) : null}
+        </figure>
       );
   }
 }

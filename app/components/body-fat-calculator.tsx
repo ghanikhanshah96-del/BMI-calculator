@@ -643,7 +643,8 @@ export default function BodyFatCalculator() {
           icon={HeartPulse}
           niche="body-fat"
           eyebrow="Body fat"
-          description={`U.S. Navy tape method for adults 18+; RFMp/RFM height-to-waist estimate for ages ${PEDIATRIC_RFM_MIN_AGE}–${PEDIATRIC_RFM_MAX_AGE}.`}
+          title="Body Fat Percentage Calculator – Estimate Your Body Fat, Lean Mass & Target Goal"
+          description="Use this free, instant Body Fat Percentage Calculator (in both cm/kg and inches/lbs) to calculate your body fat without calipers, check your lean muscle mass, and see exactly how much fat you need to lose to reach your target fitness level."
         />
 
         <SegmentedControl

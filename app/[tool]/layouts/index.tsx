@@ -19,11 +19,13 @@ function Section({
   className,
   faqs,
   actionHref,
+  faqVariant = "split",
 }: {
   section: ArticleSection;
   className: string;
   faqs: ToolFaq[];
   actionHref?: string;
+  faqVariant?: "list" | "split" | "cards";
 }) {
   const labelledBy = `${section.id}-title`;
 
@@ -64,7 +66,7 @@ function Section({
       return (
         <section id={section.id} aria-labelledby={labelledBy} className={`info-section panel-card ${className}`}>
           <SectionTitle id={section.id}>{section.title}</SectionTitle>
-          <FaqAccordion items={faqs} variant="split" className="mt-5" />
+          <FaqAccordion items={faqs} variant={faqVariant} className="mt-5" />
         </section>
       );
   }
@@ -76,18 +78,29 @@ export default function ToolSections({
   faqs,
   actionHref,
   className = "",
+  faqVariant = "split",
 }: {
   sections: ArticleSection[];
   faqs: ToolFaq[];
   /** Where closing action buttons point; defaults to the calculator panel. */
   actionHref?: string;
   className?: string;
+  faqVariant?: "list" | "split" | "cards";
 }) {
   return (
     <div className={`tool-article ${className}`}>
       {sections.map((section, index) => {
         const classes = index === 0 ? "mt-6" : "section-gap";
-        return <Section key={section.id} section={section} className={classes} faqs={faqs} actionHref={actionHref} />;
+        return (
+          <Section
+            key={section.id}
+            section={section}
+            className={classes}
+            faqs={faqs}
+            actionHref={actionHref}
+            faqVariant={faqVariant}
+          />
+        );
       })}
     </div>
   );

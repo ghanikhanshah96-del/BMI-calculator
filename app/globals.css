@@ -1116,6 +1116,19 @@ a {
       height: auto;
       align-self: start;
     }
+
+    .faq-list.faq-layout {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .faq-list .faq-column {
+      display: contents;
+    }
+
+    .faq-list .faq-item {
+      order: var(--faq-order);
+    }
   }
 
   .faq-answer > * + * {

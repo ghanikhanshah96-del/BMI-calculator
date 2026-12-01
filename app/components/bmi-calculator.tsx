@@ -701,7 +701,8 @@ export default function BmiCalculator() {
           icon={Scale}
           niche="bmi"
           eyebrow="BMI"
-          description="Check your BMI category and healthy weight range in seconds."
+          title="BMI Calculator – Check Your Body Mass Index & Healthy Weight Range"
+          description="Use this free, instant BMI Calculator (in both cm/kg and ft/in/lbs) to check your Body Mass Index, see your healthy weight range, and view advanced metrics like BMI Prime and Ponderal Index."
         />
 
         <SegmentedControl label="Unit system" options={UNIT_OPTIONS} value={unitMode} onChange={changeUnit} />

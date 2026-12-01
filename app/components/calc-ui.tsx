@@ -22,13 +22,15 @@ export function CalcHeader({
   eyebrow,
   description,
   niche,
+  title,
 }: {
   icon: IconComponent;
   eyebrow: string;
   description?: string;
   niche: ToolId;
+  title?: string;
 }) {
-  const name = getToolLink(niche).name;
+  const name = title ?? getToolLink(niche).name;
 
   return (
     <div className="flex items-start gap-3.5">

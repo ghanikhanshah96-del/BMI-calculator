@@ -67,9 +67,11 @@ export default function ToolView({
     <div className="bg-mesh flex min-h-screen flex-col text-slate-900">
       <SiteHeader activePage="calculators" />
       <div className="relative isolate flex flex-1 flex-col">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[46rem]" aria-hidden="true">
-          <HeroBackdrop />
-        </div>
+        {page.id !== "bmi" ? (
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[46rem]" aria-hidden="true">
+            <HeroBackdrop />
+          </div>
+        ) : null}
       <main className="page-main relative z-10 flex-1 pb-12 lg:pb-16">
         <Breadcrumbs
           siteUrl={siteUrl}
@@ -82,44 +84,50 @@ export default function ToolView({
           <ToolCalculator id={tool.id} />
         </section>
 
-        <aside className="result-notice" role="note">
-          <span className="result-notice-icon">
-            <Info className="h-5 w-5" />
-          </span>
-          <div>
-            <p className="result-notice-kicker">Please note</p>
-            {(content.notice ?? [
-              "These results are estimates to help you learn and plan. They are not a medical diagnosis, and a clinician can help you decide what the number means for you. [See how the calculators work](/about-us).",
-            ]).map((paragraph) => (
-              <p key={paragraph}>
-                <Inline text={paragraph} />
-              </p>
-            ))}
-            {sources.length ? (
-              <p className="result-notice-sources">
-                <span className="result-notice-based">Based on</span>
-                {sources.map((source, index) => (
-                  <Fragment key={source.url}>
-                    {index > 0 ? (
-                      <span className="result-notice-sep" aria-hidden="true">
-                        ·
-                      </span>
-                    ) : null}
-                    <a href={source.url} target="_blank" rel="noopener noreferrer">
-                      {source.label.replaceAll("—", "-").replaceAll("–", "-")}
-                    </a>
-                  </Fragment>
-                ))}
-              </p>
-            ) : null}
-          </div>
-        </aside>
+        {page.id !== "bmi" && page.id !== "body-fat" ? (
+          <aside className="result-notice" role="note">
+            <span className="result-notice-icon">
+              <Info className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="result-notice-kicker">Please note</p>
+              {(content.notice ?? [
+                "These results are estimates to help you learn and plan. They are not a medical diagnosis, and a clinician can help you decide what the number means for you. [See how the calculators work](/about-us).",
+              ]).map((paragraph) => (
+                <p key={paragraph}>
+                  <Inline text={paragraph} />
+                </p>
+              ))}
+              {sources.length ? (
+                <p className="result-notice-sources">
+                  <span className="result-notice-based">Based on</span>
+                  {sources.map((source, index) => (
+                    <Fragment key={source.url}>
+                      {index > 0 ? (
+                        <span className="result-notice-sep" aria-hidden="true">
+                          ·
+                        </span>
+                      ) : null}
+                      <a href={source.url} target="_blank" rel="noopener noreferrer">
+                        {source.label.replaceAll("—", "-").replaceAll("–", "-")}
+                      </a>
+                    </Fragment>
+                  ))}
+                </p>
+              ) : null}
+            </div>
+          </aside>
+        ) : null}
 
         {content.lead ? <ToolLead blocks={content.lead} label={`About the ${tool.name}`} /> : null}
 
-        <ToolSections sections={sections} faqs={content.faqs} />
+        <ToolSections
+          sections={sections}
+          faqs={content.faqs}
+          faqVariant={page.id === "bmi" || page.id === "body-fat" ? "list" : "split"}
+        />
 
-        {guides.map((guide) => (
+        {page.id !== "bmi" && page.id !== "body-fat" && guides.map((guide) => (
           <section key={guide.slug} aria-label="In-depth guide" className="cta-panel section-gap lg:flex lg:items-center lg:justify-between lg:gap-10">
             <div className="cta-glow" />
             <div className="min-w-0 flex-1">

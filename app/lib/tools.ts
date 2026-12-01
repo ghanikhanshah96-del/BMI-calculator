@@ -3,7 +3,7 @@ import { clusters, getToolLink, toolHref, type Cluster, type ClusterId, type Too
 export { clusters, toolHref, type Cluster, type ClusterId, type ToolId };
 
 /** Bump when site-wide page content changes; used for sitemap lastModified. */
-export const SITE_UPDATED = "2026-11-12";
+export const SITE_UPDATED = "2026-12-02";
 
 export type Tool = ToolLink & {
   heroImage: string;
@@ -22,10 +22,10 @@ export const tools: Tool[] = [
     ...getToolLink("bmi"),
     heroImage: "/blog/bmi.jpg",
     heroImageAlt: "Person standing on a bathroom scale to check weight for a BMI calculation",
-    metaTitle: "BMI Calculator Online | Free Body Mass Index Tool",
+    metaTitle: "BMI Calculator – Free Body Mass Index & Healthy Weight",
     metaTitleAbsolute: true,
     metaDescription:
-      "Calculate BMI online for free using height and weight. See your BMI category with this simple BMI Calculator.",
+      "Calculate your Body Mass Index (BMI), healthy weight range, BMI Prime, and Ponderal Index in seconds. Supports adults (18+) and kids/teens (2–17).",
     keywords: [
       "BMI Calculator",
       "BMI Calculator Online",
@@ -42,10 +42,10 @@ export const tools: Tool[] = [
     ...getToolLink("body-fat"),
     heroImage: "/blog/body-fat.jpg",
     heroImageAlt: "Measuring tape used for waist circumference body composition",
-    metaTitle: "Body Fat Percentage Calculator – Estimate Your Body Fat",
+    metaTitle: "Body Fat Percentage Calculator – Free U.S. Navy Method",
     metaTitleAbsolute: true,
     metaDescription:
-      "Estimate body fat with the U.S. Navy method for adults and RFMp/RFM height-to-waist estimates for ages 8–17.",
+      "Calculate your body fat percentage, lean muscle mass, and target fat loss goal at home using a simple measuring tape (cm/kg & in/lbs). Fast, free & accurate.",
     keywords: [
       "Body Fat Percentage Calculator",
       "Body Fat Calculator",

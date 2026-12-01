@@ -9,6 +9,7 @@ export type ToolSource = { label: string; url: string };
 
 export type ContentTable = { caption?: string; head: string[]; rows: string[][] };
 export type ContentCard = { title: string; blocks: ContentBlock[] };
+export type ContentFigure = { src: string; alt: string; width: number; height: number; caption?: string };
 
 export type ContentBlock =
   | { kind: "text"; text: string }
@@ -18,6 +19,7 @@ export type ContentBlock =
   | { kind: "cards"; items: ContentCard[] }
   | { kind: "terms"; items: { term: string; text: string }[] }
   | { kind: "note"; text: string }
+  | { kind: "figure"; figure: ContentFigure }
   /** A closing line from the brief, rendered as a link back to the calculator. */
   | { kind: "action"; text: string };
 
@@ -58,6 +60,10 @@ export const table = (head: string[], ...rows: string[][]): ContentBlock => ({ k
 export const tables = (...items: ContentTable[]): ContentBlock => ({ kind: "tables", tables: items });
 export const sub = (title: string, ...blocks: ContentBlock[]): ContentCard => ({ title, blocks });
 export const cards = (...items: ContentCard[]): ContentBlock => ({ kind: "cards", items });
+export const figure = (src: string, alt: string, width: number, height: number, caption?: string): ContentBlock => ({
+  kind: "figure",
+  figure: { src, alt, width, height, caption },
+});
 export const terms = (...items: [string, string][]): ContentBlock => ({
   kind: "terms",
   items: items.map(([term, text]) => ({ term, text })),
