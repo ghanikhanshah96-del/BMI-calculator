@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, type CSSProperties } from "react";
+import { Inline } from "./content-blocks";
 import { ChevronDown } from "./icons";
 
 export type FaqEntry = { question: string; answer: string };
@@ -14,12 +15,18 @@ function FaqAnswer({ text }: { text: string }) {
       return (
         <ul key={index} className="faq-answer-list">
           {lines.map((line, lineIndex) => (
-            <li key={lineIndex}>{line.slice(2)}</li>
+            <li key={lineIndex}>
+              <Inline text={line.slice(2)} />
+            </li>
           ))}
         </ul>
       );
     }
-    return <p key={index}>{chunk}</p>;
+    return (
+      <p key={index}>
+        <Inline text={chunk} />
+      </p>
+    );
   });
 }
 

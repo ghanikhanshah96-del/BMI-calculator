@@ -89,6 +89,7 @@ export default function CalculatorsView({
       <PageHero
         image="/images/tools-bg.jpg"
         imageAlt="Colorful salad bowl with avocado, chickpeas, tomatoes, and sweet potato"
+        showBackdrop={false}
         eyebrow="Calculator hub"
         icon={LayoutGrid}
         title={title}

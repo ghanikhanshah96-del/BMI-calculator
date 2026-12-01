@@ -4,7 +4,6 @@ import Link from "next/link";
 import { Fragment } from "react";
 import Breadcrumbs from "../components/breadcrumbs";
 import { ArrowRight, BookOpen, Info, LayoutGrid } from "../components/icons";
-import HeroBackdrop from "../components/hero-backdrop";
 import { Inline } from "../components/content-blocks";
 import JsonLd from "../components/json-ld";
 import SiteFooter from "../components/site-footer";
@@ -67,11 +66,6 @@ export default function ToolView({
     <div className="bg-mesh flex min-h-screen flex-col text-slate-900">
       <SiteHeader activePage="calculators" />
       <div className="relative isolate flex flex-1 flex-col">
-        {page.id !== "bmi" ? (
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-[46rem]" aria-hidden="true">
-            <HeroBackdrop />
-          </div>
-        ) : null}
       <main className="page-main relative z-10 flex-1 pb-12 lg:pb-16">
         <Breadcrumbs
           siteUrl={siteUrl}

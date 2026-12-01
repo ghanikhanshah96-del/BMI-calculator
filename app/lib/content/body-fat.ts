@@ -50,7 +50,7 @@ export const bodyFat: ToolContent = {
           "**For Men:** Compares waist and neck measurements against overall height.",
           "**For Women:** Compares waist, hip, and neck measurements against overall height.",
         ),
-        p("Because excess body fat primarily accumulates around the midsection and hips—while neck circumference stays relatively proportional to lean frame size—this ratio accurately estimates your overall body composition. For broader health context, health authorities like the Centers for Disease Control and Prevention (CDC) recommend looking at body composition alongside waist circumference and daily physical activity rather than relying on body weight alone."),
+        p("Because excess body fat primarily accumulates around the midsection and hips—while neck circumference stays relatively proportional to lean frame size—this ratio accurately estimates your overall body composition. For broader health context, health authorities like the [Centers for Disease Control and Prevention (CDC)](https://www.cdc.gov/healthy-weight-growth/about/index.html) recommend looking at body composition alongside waist circumference and daily physical activity rather than relying on body weight alone."),
       ],
       { nav: "Navy method", tone: "brand" },
     ),
@@ -110,7 +110,7 @@ export const bodyFat: ToolContent = {
     {
       question: "How is body fat percentage different from BMI?",
       answer:
-        "Standard BMI is a quick screening tool that divides your weight by your height, making it useful for general health checks (you can check yours with our Free BMI Calculator). However, because BMI cannot distinguish between muscle and fat, it may overestimate body fat in muscular individuals. Body fat percentage separates lean tissue from fat mass, giving you a more detailed breakdown of your body composition.",
+        "Standard BMI is a quick screening tool that divides your weight by your height, making it useful for general health checks (you can check yours with our [Free BMI Calculator](/bmi-calculator)). However, because BMI cannot distinguish between muscle and fat, it may overestimate body fat in muscular individuals. Body fat percentage separates lean tissue from fat mass, giving you a more detailed breakdown of your body composition.",
     },
     {
       question: "What is a healthy body fat percentage for women over 40?",
@@ -124,7 +124,7 @@ export const bodyFat: ToolContent = {
     },
   ],
   sources: [
-    { label: "CDC - Assessing Your Weight", url: "https://www.cdc.gov/healthyweight/assessing/index.html" },
+    { label: "CDC - About Healthy Weight and Growth", url: "https://www.cdc.gov/healthy-weight-growth/about/index.html" },
     { label: "American Council on Exercise - Body Fat Percentage", url: "https://www.acefitness.org/resources/everyone/blog/112/what-are-the-guidelines-for-percentage-of-body-fat-loss/" },
   ],
 };

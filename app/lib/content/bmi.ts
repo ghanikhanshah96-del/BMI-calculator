@@ -29,7 +29,7 @@ export const bmi: ToolContent = {
       "bmi-categories",
       "Adult BMI Categories Chart",
       [
-        p("For adults aged 18 and older, standard World Health Organization (WHO) and Centers for Disease Control and Prevention (CDC) categories are:"),
+        p("For adults aged 18 and older, standard [World Health Organization (WHO)](https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html) and [Centers for Disease Control and Prevention (CDC)](https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html) categories are:"),
         figure(
           "/blog/adult-bmi-scale.webp",
           "Adult BMI scale showing underweight below 18.5, healthy weight 18.5 to 24.9, overweight 25.0 to 29.9, and obesity 30.0 and above.",
@@ -126,7 +126,7 @@ export const bmi: ToolContent = {
     {
       question: "What is a healthy BMI for adults?",
       answer:
-        "For most adults aged 18 and older, a healthy BMI falls between 18.5 and 24.9. Keeping your weight in this range helps lower your risk for heart issues and type 2 diabetes, as noted by the National Heart, Lung, and Blood Institute (NHLBI).",
+        "For most adults aged 18 and older, a healthy BMI falls between 18.5 and 24.9. Keeping your weight in this range helps lower your risk for heart issues and type 2 diabetes, as noted by the [National Heart, Lung, and Blood Institute (NHLBI)](https://www.nhlbi.nih.gov/health/educational/lose_wt/BMI/bmicalc.htm).",
     },
     {
       question: "Is BMI the same for men and women?",
@@ -136,7 +136,7 @@ export const bmi: ToolContent = {
     {
       question: "Why is BMI not accurate for athletes or muscular people?",
       answer:
-        "Muscle tissue weighs more than fat tissue by volume. Because BMI only looks at total weight and height, a fit athlete with heavy muscle mass can get an \"overweight\" BMI score even with very low body fat. Read our full guide on BMI for muscular people.",
+        "Muscle tissue weighs more than fat tissue by volume. Because BMI only looks at total weight and height, a fit athlete with heavy muscle mass can get an \"overweight\" BMI score even with very low body fat. [Read our full guide on BMI for muscular people](/blog/why-bmi-is-not-accurate-for-muscular-people).",
     },
     {
       question: "Does BMI show where body fat is stored?",
@@ -152,6 +152,6 @@ export const bmi: ToolContent = {
   sources: [
     { label: "CDC - Adult BMI Categories", url: "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html" },
     { label: "CDC - BMI FAQs", url: "https://www.cdc.gov/bmi/faq/" },
-    { label: "NHLBI - Overweight and Obesity", url: "https://www.nhlbi.nih.gov/health/overweight-and-obesity/symptoms" },
+    { label: "NHLBI - Body Mass Index Calculator", url: "https://www.nhlbi.nih.gov/health/educational/lose_wt/BMI/bmicalc.htm" },
   ],
 };
