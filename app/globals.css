@@ -946,7 +946,7 @@ a {
   }
 
   .hilltop-blog-ad {
-    @apply shrink-0 rounded-2xl bg-white py-3 ring-1 ring-emerald-100;
+    @apply shrink-0 overflow-visible rounded-2xl bg-white px-3 pb-4 pt-3 ring-1 ring-emerald-100;
   }
 
   .hilltop-ad-label {
