@@ -38,9 +38,11 @@ function ArticleFigure({ figure, priority = false }: { figure: PostFigure; prior
         priority={priority}
         className="h-auto w-full"
       />
-      <figcaption className="article-caption">
-        <Inline text={figure.caption} />
-      </figcaption>
+      {figure.caption ? (
+        <figcaption className="article-caption">
+          <Inline text={figure.caption} />
+        </figcaption>
+      ) : null}
     </figure>
   );
 }
@@ -115,6 +117,18 @@ function ArticleBlocks({ blocks, priorityFirstFigure = false }: { blocks: PostBl
   );
 }
 
+/** Lead image first, then remaining intro copy so the photo sits under the published date. */
+function splitIntroLead(blocks: PostBlock[]) {
+  const figureIndex = blocks.findIndex((block) => block.kind === "figure");
+  if (figureIndex === -1) {
+    return { leadFigure: null as PostFigure | null, introBlocks: blocks };
+  }
+  return {
+    leadFigure: blocks[figureIndex].kind === "figure" ? blocks[figureIndex].figure : null,
+    introBlocks: blocks.filter((_, index) => index !== figureIndex),
+  };
+}
+
 export default function PostView({
   siteUrl,
   slug,
@@ -124,6 +138,16 @@ export default function PostView({
 }) {
   const post = getPostBySlug(slug);
   if (!post) return null;
+  const { leadFigure, introBlocks } = splitIntroLead(post.intro);
+  const coverFigure: PostFigure =
+    leadFigure ??
+    ({
+      src: post.image,
+      alt: post.imageAlt,
+      width: post.imageWidth ?? 1023,
+      height: post.imageHeight ?? 682,
+      caption: "",
+    } satisfies PostFigure);
   const contents = [
     { id: "takeaways-section", label: "Key takeaways" },
     ...post.sections.map((section) => ({ id: sectionId(section.heading), label: section.heading })),
@@ -188,8 +212,9 @@ export default function PostView({
       <main className="page-main section-block relative z-10">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">
           <article className="order-1 min-w-0">
+            <ArticleFigure figure={coverFigure} priority />
             <MobileArticleContents items={contents} />
-            <ArticleBlocks blocks={post.intro} priorityFirstFigure />
+            <ArticleBlocks blocks={introBlocks} />
             <section id="takeaways-section" aria-labelledby="takeaways" className="live-frame mb-10 scroll-mt-28 p-6 sm:p-8">
               <h2 id="takeaways" className="section-title">
                 Key takeaways

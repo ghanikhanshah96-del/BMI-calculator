@@ -80,7 +80,6 @@ export default function HtmlPostView({
         <main className="page-main section-block relative z-10">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">
             <article className="order-1 min-w-0">
-              <MobileArticleContents items={headings} />
               {post.coverImage ? (
                 <figure className="article-figure mb-8">
                   {/* Both local media routes and external cover URLs use the article image slot. */}
@@ -88,6 +87,7 @@ export default function HtmlPostView({
                   <img src={cover} alt={post.coverImageAlt || post.title} fetchPriority="high" decoding="async" className="block h-auto w-full" />
                 </figure>
               ) : null}
+              <MobileArticleContents items={headings} />
               <div
                 className="article-body card-surface p-6 sm:p-8"
                 dangerouslySetInnerHTML={{ __html: html }}
